@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atende Bem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* layout: faixa amarela de abertura, barra de acessibilidade fixa, coluna única de módulos */
+:root{--bg:#fffdf6;--fg:#1c1a14;--soft:#fff2c2;--line:#6f6750;--band:#ffd23f;--on-band:#1c1a14;--link:#7a1740;--ok:#0b5d2a;--no:#9b1c1c;--font:"Atkinson Hyperlegible",Verdana,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16150f;--fg:#f5f1e3;--soft:#29261a;--line:#a39a7d;--link:#ffb3cc;--ok:#7ee2a0;--no:#ff9d9d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16150f;--fg:#f5f1e3;--soft:#29261a;--line:#a39a7d;--link:#ffb3cc;--ok:#7ee2a0;--no:#ff9d9d;color-scheme:dark}
+:root.hc{--bg:#000;--fg:#fff;--soft:#000;--line:#fff;--band:#000;--on-band:#ff0;--link:#ff0;--ok:#4f4;--no:#f99;color-scheme:dark}
+html{font-size:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:1.125rem/1.6 var(--font)}
+.wide body,body.wide{line-height:2;letter-spacing:.05em;word-spacing:.12em}
+.in{max-width:44rem;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.skip{position:absolute;left:-999rem}.skip:focus{left:16px;top:8px;background:var(--bg);padding:8px;z-index:20}
+.bar{background:var(--bg);border-bottom:2px solid var(--line);z-index:10;padding-block:8px}
+.bar .in{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+.bar button{font-size:.9rem}
+button[aria-pressed="true"]{background:var(--soft);border-width:4px;font-weight:700}
+header{background:var(--band);color:var(--on-band);padding-block:3rem}
+h1{font-size:clamp(2rem,7vw,3.25rem);line-height:1.15;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:1.75rem;line-height:1.25;margin:.2rem 0 .8rem;text-wrap:balance}
+nav ol{padding-left:1.4rem}nav a{display:inline-block;padding:6px 0}
+@media (min-width:700px) and (min-height:700px){.bar{position:sticky;top:env(safe-area-inset-top,0px)}html{scroll-padding-top:9rem}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#regua{position:fixed;left:0;right:0;top:40%;height:2.4em;border-block:3px solid var(--link);pointer-events:none;z-index:15}
+.audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:inherit;min-height:44px;background:var(--bg);color:var(--fg);border:2px solid var(--line);border-radius:6px}
+section{padding-block:2.5rem;border-bottom:2px solid var(--line);scroll-margin-top:1rem}
+.num{margin:0;font-weight:700}
+li{margin-bottom:.4rem}
+fieldset{border:0;background:var(--soft);padding:16px;margin:1.5rem 0 0;border-radius:8px;min-width:0}
+legend{float:left;width:100%;font-weight:700;margin-bottom:12px;padding:0}
+.opt{display:block;width:100%;text-align:left;margin-bottom:8px;clear:both}
+.fb{margin:8px 0 0;font-weight:700;clear:both}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+footer{padding-block:2rem;font-size:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="bar" role="region" aria-label="Recursos de acessibilidade"><div class="in">
+<button type="button" id="menor" aria-label="A− diminuir letra">A−</button>
+<button type="button" id="maior" aria-label="A+ aumentar letra">A+</button>
+<button type="button" id="contraste" aria-pressed="false">Alto contraste</button>
+<button type="button" id="espaco" aria-pressed="false">Mais espaçamento</button>
+<button type="button" id="guia" aria-pressed="false">Guia de leitura</button>
+<button type="button" id="restaurar">Restaurar padrão</button>
+<span id="aviso" class="sr" role="status"></span>
+</div></div>
+<header><div class="in"><h1>Atende Bem</h1><p>Treinamento de atendimento para empresas. Cinco módulos curtos, cada um com uma situação para praticar.</p>
+<div class="audio"><button type="button" id="ouvir" aria-pressed="false">🔊 Ouvir o texto</button>
+<button type="button" id="pausar" hidden>Pausar</button>
+<label for="vel">Velocidade <select id="vel"><option value="0.8">Lenta</option><option value="1" selected>Normal</option><option value="1.3">Rápida</option></select></label></div>
+<p id="somaviso" role="status"></p></div></header>
+<main class="in" id="conteudo" tabindex="-1">
+<nav aria-label="Módulos"><h2>Módulos</h2><ol><li><a href="#atendimento">Atendimento ao cliente</a></li><li><a href="#multicanal">Comunicação multicanal</a></li><li><a href="#lgpd">Proteção de dados (LGPD)</a></li><li><a href="#postura">Postura profissional</a></li><li><a href="#conflitos">Resolução de conflitos</a></li><li><a href="#acessivel">Atendimento acessível</a></li><li><a href="#recursos">Acessibilidade deste site</a></li></ol><p id="placar" role="status">Simulações acertadas: 0 de 5</p></nav>
+<section id="atendimento" aria-labelledby="h-atendimento"><p class="num">Módulo 1 de 5</p><h2 id="h-atendimento">Atendimento ao cliente</h2><button type="button" class="ler" data-sec="atendimento" aria-label="Ouvir este módulo: Atendimento ao cliente">Ouvir este módulo</button><p>Atender bem é resolver o problema e fazer a pessoa se sentir respeitada.</p><ul><li>Cumprimente, diga seu nome e pergunte como pode ajudar.</li><li>Ouça até o fim e repita o pedido com suas palavras para confirmar.</li><li>Explique o próximo passo e o prazo. Prometa só o que pode cumprir.</li><li>Encerre confirmando se ficou alguma dúvida.</li></ul><fieldset data-q="atendimento"><legend>Simulação: Um cliente liga dizendo que o pedido está atrasado há três dias. O que você faz primeiro?</legend><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Transferir a culpa não resolve o problema do cliente.">Digo que o atraso é culpa da transportadora.</button><button type="button" class="opt" aria-pressed="false" data-ok="1" data-why="Você reconhece o transtorno e começa a resolver.">Peço desculpas, confirmo o número do pedido e consulto a situação.</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Sem consultar o pedido, o cliente fica sem informação.">Peço que ele aguarde mais alguns dias.</button><p class="fb" role="status"></p></fieldset></section><section id="multicanal" aria-labelledby="h-multicanal"><p class="num">Módulo 2 de 5</p><h2 id="h-multicanal">Comunicação multicanal</h2><button type="button" class="ler" data-sec="multicanal" aria-label="Ouvir este módulo: Comunicação multicanal">Ouvir este módulo</button><p>O cliente pode chegar por telefone, chat, e-mail, redes sociais ou presencialmente. Ele não deve ter que repetir tudo a cada troca de canal.</p><ul><li>Registre cada contato em um histórico único.</li><li>No chat, use frases curtas. No e-mail, organize por assunto e prazo.</li><li>Em redes sociais, leve dados pessoais para uma conversa privada.</li><li>Ofereça mais de um canal, para que surdos, cegos e pessoas com outras deficiências possam escolher.</li></ul><fieldset data-q="multicanal"><legend>Simulação: Uma cliente comenta em uma rede social que foi cobrada duas vezes e publica o próprio CPF. Qual é a melhor resposta?</legend><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Isso expõe ainda mais os dados dela.">Responder no comentário confirmando o CPF e o valor.</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="O silêncio é visto por todos e a cobrança continua.">Ignorar, porque rede social não é canal oficial.</button><button type="button" class="opt" aria-pressed="false" data-ok="1" data-why="Você protege os dados e mantém o atendimento.">Ocultar o comentário se possível, avisar com cuidado e continuar em mensagem privada.</button><p class="fb" role="status"></p></fieldset></section><section id="lgpd" aria-labelledby="h-lgpd"><p class="num">Módulo 3 de 5</p><h2 id="h-lgpd">Proteção de dados (LGPD)</h2><button type="button" class="ler" data-sec="lgpd" aria-label="Ouvir este módulo: Proteção de dados (LGPD)">Ouvir este módulo</button><p>A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) regula como empresas coletam, usam, guardam e compartilham dados pessoais.</p><ul><li>Peça só os dados necessários para o atendimento.</li><li>Explique para que o dado será usado.</li><li>Dados de saúde, biometria, religião e origem racial são sensíveis e pedem cuidado maior.</li><li>O titular pode pedir acesso, correção e, em certos casos, exclusão dos seus dados. Encaminhe o pedido ao encarregado de dados da empresa.</li></ul><fieldset data-q="lgpd"><legend>Simulação: Alguém liga dizendo ser marido de uma cliente e pede o endereço cadastrado dela. O que fazer?</legend><button type="button" class="opt" aria-pressed="false" data-ok="1" data-why="Parentesco não dá acesso automático aos dados.">Não informar e explicar que os dados só são tratados com a própria titular ou representante autorizado.</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Isso pode causar um vazamento e colocar a cliente em risco.">Informar, já que é da família.</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Dado parcial também é dado pessoal.">Informar apenas a rua, sem o número.</button><p class="fb" role="status"></p></fieldset></section><section id="postura" aria-labelledby="h-postura"><p class="num">Módulo 4 de 5</p><h2 id="h-postura">Postura profissional</h2><button type="button" class="ler" data-sec="postura" aria-label="Ouvir este módulo: Postura profissional">Ouvir este módulo</button><p>A postura aparece no tom de voz, na pontualidade, na linguagem e no cuidado com cada pessoa.</p><ul><li>Fale com clareza, sem gírias, apelidos ou diminutivos.</li><li>Com pessoa com deficiência, fale diretamente com ela, e não com o acompanhante.</li><li>Pergunte antes de ajudar e espere a resposta.</li><li>Se não souber, diga que vai verificar e volte com a resposta.</li></ul><fieldset data-q="postura"><legend>Simulação: Um cliente surdo chega ao balcão com uma intérprete de Libras. Como você conversa?</legend><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="A conversa é com o cliente. A intérprete faz a ponte.">Olho para a intérprete e pergunto o que ele quer.</button><button type="button" class="opt" aria-pressed="false" data-ok="1" data-why="Ele é o interlocutor.">Olho para o cliente e falo diretamente com ele, em ritmo natural.</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Gritar não ajuda e pode constranger.">Falo bem alto e devagar.</button><p class="fb" role="status"></p></fieldset></section><section id="conflitos" aria-labelledby="h-conflitos"><p class="num">Módulo 5 de 5</p><h2 id="h-conflitos">Resolução de conflitos</h2><button type="button" class="ler" data-sec="conflitos" aria-label="Ouvir este módulo: Resolução de conflitos">Ouvir este módulo</button><p>Conflito não é disputa para vencer. O objetivo é baixar a tensão e achar uma solução possível.</p><ul><li>Acalme: mantenha o tom baixo e não interrompa.</li><li>Reconheça: mostre que entendeu o incômodo.</li><li>Proponha: ofereça opções reais, com prazo.</li><li>Acompanhe: confira depois se o problema foi resolvido. Em caso de ofensa ou ameaça, chame a liderança.</li></ul><fieldset data-q="conflitos"><legend>Simulação: O cliente grita: “Vocês são todos incompetentes!”. Qual resposta ajuda mais?</legend><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Começar com uma ameaça aumenta a tensão.">“Se continuar gritando, não vou atender.”</button><button type="button" class="opt" aria-pressed="false" data-ok="1" data-why="Reconhece o sentimento e leva a conversa para a solução.">“Entendo sua irritação. Quero resolver: pode me contar o que aconteceu?”</button><button type="button" class="opt" aria-pressed="false" data-ok="0" data-why="Minimizar o problema costuma irritar mais.">“Calma, não é para tanto.”</button><p class="fb" role="status"></p></fieldset></section>
+<section id="acessivel" aria-labelledby="h-ac"><h2 id="h-ac">Atendimento acessível</h2><button type="button" class="ler" data-sec="acessivel" aria-label="Ouvir este módulo: Atendimento acessível">Ouvir este módulo</button>
+<p>A Lei Brasileira de Inclusão (Lei nº 13.146/2015) garante atendimento sem discriminação e exige sites acessíveis de empresas com sede ou representação no Brasil.</p>
+<ul><li><strong>Cegueira ou baixa visão:</strong> identifique-se, descreva o ambiente e envie documentos que o leitor de tela consiga ler.</li>
+<li><strong>Surdez:</strong> ofereça atendimento por texto e, quando possível, em Libras.</li>
+<li><strong>Deficiência física:</strong> mantenha o caminho livre e converse na altura dos olhos.</li>
+<li><strong>Deficiência intelectual ou autismo:</strong> use frases diretas, dê tempo e reduza ruídos quando puder.</li>
+<li><strong>Pessoas idosas:</strong> explique com paciência, sem infantilizar.</li></ul></section>
+<section id="recursos" aria-labelledby="h-re"><h2 id="h-re">Acessibilidade deste site</h2><button type="button" class="ler" data-sec="recursos" aria-label="Ouvir este módulo: Acessibilidade deste site">Ouvir este módulo</button>
+<ul><li><strong>Baixa visão:</strong> letra ajustável, alto contraste e fonte Atkinson Hyperlegible.</li>
+<li><strong>Cegueira:</strong> estrutura com títulos e rótulos para leitores de tela, além da leitura em voz alta.</li>
+<li><strong>Surdez:</strong> todo o conteúdo é em texto e nada depende de som. A tradução em Libras pelo VLibras está na versão hospedada fora do claude.ai.</li>
+<li><strong>Deficiência motora:</strong> botões grandes e navegação por teclado (Tab para avançar, Shift + Tab para voltar, Enter para escolher).</li>
+<li><strong>Dislexia e déficit de atenção:</strong> mais espaçamento, guia de leitura e textos curtos.</li></ul></section>
+</main>
+<div id="regua" aria-hidden="true" hidden></div>
+<footer class="in"><p>Material educativo criado como trabalho de equipe. Para situações reais envolvendo dados pessoais, siga a política da empresa e consulte o encarregado de dados.</p></footer>
+<script>
+(()=>{const r=document.documentElement;r.lang='pt-BR';const $=id=>document.getElementById(id);let ok=new Set();
+const KEY='atende-prefs',base={size:100,hc:false,wide:false,guia:false};let pr={...base};
+try{pr={...base,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const apply=msg=>{r.style.fontSize=pr.size+'%';r.classList.toggle('hc',pr.hc);document.body.classList.toggle('wide',pr.wide);$('regua').hidden=!pr.guia;
+$('contraste').setAttribute('aria-pressed',pr.hc);$('espaco').setAttribute('aria-pressed',pr.wide);$('guia').setAttribute('aria-pressed',pr.guia);
+if(msg){$('aviso').textContent=msg;try{localStorage.setItem(KEY,JSON.stringify(pr))}catch(e){}}};
+const zoom=d=>{pr.size=Math.min(200,Math.max(90,pr.size+d));apply('Tamanho da letra: '+pr.size+'%')};
+$('maior').onclick=()=>zoom(10);$('menor').onclick=()=>zoom(-10);
+[['contraste','hc','Alto contraste'],['espaco','wide','Mais espaçamento'],['guia','guia','Guia de leitura']].forEach(([id,k,n])=>$(id).onclick=()=>{pr[k]=!pr[k];apply(n+(pr[k]?' ligado':' desligado'))});
+const move=y=>$('regua').style.top=(y-20)+'px';
+addEventListener('pointermove',e=>move(e.clientY));addEventListener('pointerdown',e=>move(e.clientY));
+addEventListener('focusin',e=>move(e.target.getBoundingClientRect().top+20));
+const v=$('ouvir'),pa=$('pausar'),s=window.speechSynthesis;let atual=null,parts=[],pos=0,vez=0,pausado=false;
+const stop=()=>{vez++;if(s)s.cancel();if(atual){atual.textContent=atual===v?'🔊 Ouvir o texto':'Ouvir este módulo';atual.setAttribute('aria-pressed','false');if(atual.dataset.nome)atual.setAttribute('aria-label',atual.dataset.nome)}atual=null;pausado=false;pa.hidden=true;pa.textContent='Pausar'};
+const falar=()=>{const n=++vez;s.cancel();if(pos>=parts.length){stop();return}const u=new SpeechSynthesisUtterance(parts[pos]);u.lang='pt-BR';u.rate=+$('vel').value;
+u.onend=()=>{if(n===vez){pos++;falar()}};u.onerror=()=>{if(n===vez){stop();$('somaviso').textContent='Não foi possível reproduzir o áudio. Abra o site no Chrome, Edge ou Safari.'}};s.speak(u)};
+const ler=(b,sel)=>{if(!s){const m='Este navegador não tem leitura em voz alta. Abra o site no Chrome, Edge ou Safari.';$('somaviso').textContent=m;$('aviso').textContent=m;b.insertAdjacentText('afterend',b===v?'':' Sem suporte a áudio neste navegador.');return}
+const mesmo=atual===b;stop();if(mesmo)return;$('somaviso').textContent='';atual=b;b.textContent='Parar leitura';b.removeAttribute('aria-label');b.setAttribute('aria-pressed','true');pa.hidden=false;
+parts=[...document.querySelectorAll(sel)].map(e=>e.textContent.trim()).filter(Boolean);pos=0;falar()};
+pa.onclick=()=>{pausado=!pausado;pa.textContent=pausado?'Continuar':'Pausar';if(pausado){vez++;s.cancel()}else falar()};
+$('vel').onchange=()=>{if(atual&&!pausado)falar()};
+const q=p=>['h1','h2','p:not(.fb):not(#somaviso)','li','legend','.opt'].map(x=>p+' '+x).join(',');
+document.querySelectorAll('.ler').forEach(b=>{b.dataset.nome=b.getAttribute('aria-label');b.onclick=()=>ler(b,q('#'+b.dataset.sec))});
+v.onclick=()=>ler(v,q('header')+','+q('main'));
+$('restaurar').onclick=()=>{pr={...base};stop();$('vel').value='1';apply('Configurações restauradas')};
+apply();
+document.querySelectorAll('fieldset').forEach(f=>f.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+f.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o===b));const good=b.dataset.ok==='1',p=f.querySelector('.fb');
+p.className='fb '+(good?'ok':'no');p.textContent=(good?'Boa escolha. ':'Tente outra. ')+b.dataset.why;
+good?ok.add(f.dataset.q):ok.delete(f.dataset.q);$('placar').textContent='Simulações acertadas: '+ok.size+' de 5'}))})();
+</script>
+</body></html>
