@@ -10,4 +10,4 @@ with open("Atende Bem.html", "r", encoding="utf-8") as f:
     html_pronto = f.read()
 
 # Aumente o height conforme a altura do seu conteúdo (ex.: 900 ou 1000)
-components.html(html_pronto, height=800, scrolling=True)
+components.html(html_pronto, height=700, scrolling=True)
