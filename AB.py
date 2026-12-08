@@ -3,7 +3,7 @@ import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="Treinamento de Atendimento",
-    layout="centered",  # Usa a largura total da área útil do Streamlit
+    layout="wide",  # Usa a largura total da área útil do Streamlit
 )
 
 with open("Atende Bem.html", "r", encoding="utf-8") as f:
