@@ -6,7 +6,7 @@ st.set_page_config(
     layout="wide",  # Usa a largura total da área útil do Streamlit
 )
 
-with open("simulador.html", "r", encoding="utf-8") as f:
+with open("Atende Bem.html", "r", encoding="utf-8") as f:
     html_pronto = f.read()
 
 # Aumente o height conforme a altura do seu conteúdo (ex.: 900 ou 1000)
